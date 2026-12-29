@@ -88,9 +88,14 @@ class TestBulkDeleteItems:
 
 
 class TestConnectItemToReview:
-    def test_deprecated(self, api):
+    @responses.activate
+    def test_deprecated_points_to_add_to_without_changing_reviews(self, api, capsys):
         result = api.connect_item_to_review(789, 456)
         assert result == "Deprecated"
+        assert not responses.calls
+        message = capsys.readouterr().out
+        assert "Project Overview" in message
+        assert "Add to" in message
 
 
 class TestMoveItems:

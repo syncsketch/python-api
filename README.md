@@ -206,7 +206,23 @@ print(response)
 ```
 
 
+##### Add existing media to another review
+
+To keep an item in its original review, open **Project Overview**, select the item
+in the review's media drawer, and choose **Add to…**. Select the destination
+review in the same workspace and click **Add Items**. This reuses the media
+without uploading it again. Comments and sketches stay in the original review.
+See [Copying Items Into Other Reviews](https://support.syncsketch.com/hc/en-us/articles/32393912996500-Copying-Items-Into-Other-Reviews).
+
+The Python client does not currently expose **Add to…**. `update_review` edits
+review details such as the name and description. Passing item data to it does
+not add the item. The deprecated `connect_item_to_review` makes no request.
+
 ##### Move items from one review to another
+
+Use `move_items` when the item should leave the original review and take its
+comments and sketches with it.
+
 ```python
 response = s.move_items(
     new_review_id,

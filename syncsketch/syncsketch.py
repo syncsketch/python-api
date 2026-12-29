@@ -677,10 +677,13 @@ class SyncSketchAPI:
 
     def update_review(self, review_id, data, raw_response=False):
         """
-        Update a review
+        Update review details such as the name or description.
 
-        :param int review_id: the id of the item
-        :param dict data: dict with data for item
+        Passing item data does not add existing media. To keep the item in its
+        original review, select it in Project Overview and choose **Add to…**.
+
+        :param int review_id: ID of the review to update
+        :param dict data: Review fields to update
         :param bool raw_response: Get whole response from REST API.
         :return: updated review data
         :rtype: dict
@@ -1522,8 +1525,15 @@ class SyncSketchAPI:
         )
 
     def connect_item_to_review(self, item_id, review_id):
+        """
+        Deprecated. This method makes no request and returns ``"Deprecated"``.
+
+        To add an existing item to another review without moving it, use
+        **Add to…** in Project Overview. See
+        `Copying Items Into Other Reviews <https://support.syncsketch.com/hc/en-us/articles/32393912996500-Copying-Items-Into-Other-Reviews>`_.
+        """
         print("DEPRECATED.")
-        print("A new improved method for this will be added soon.")
+        print("To keep the item in both reviews, select it in Project Overview and choose 'Add to...'.")
         return "Deprecated"
 
     def move_items(self, new_review_id, item_data, raw_response=True):
